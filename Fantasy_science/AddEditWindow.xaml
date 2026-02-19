@@ -1,0 +1,76 @@
+﻿<Window x:Class="Fantasy_science.AddEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление оборудованием" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Background="{StaticResource MainBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+            <RowDefinition Height="86.04"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Name="TxtTitle" Text="Заголовок" FontSize="20" FontWeight="Bold" 
+                   VerticalAlignment="Center" HorizontalAlignment="Center" Width="Auto" MaxWidth="400"/>
+
+        <Button Content="Назад" HorizontalAlignment="right" Margin="0,10,10,10" Click="BtnBack_Click" Width="80"/>
+
+        <Grid Grid.Row="1" Margin="20,20,20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                <Border BorderBrush="Gray" BorderThickness="1" Height="200" Width="230" VerticalAlignment="Top">
+                    <Image Name="ImgPhoto" Stretch="Uniform" Source="/Resources/stub.jpg"/>
+                </Border>
+                <Button Name="BtnChangeImage" Content="Изменить фото" Margin="0,10,0,0" Click="BtnChangeImage_Click"/>
+                <TextBlock Text="Макс. размер: 300x200" FontSize="12" Foreground="Black" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Наименование:"/>
+                    <TextBox Name="TxtName" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Инвентарный номер:"/>
+                    <TextBox Name="TxtInvNumber" Margin="0,0,0,10" ToolTip="Только для чтения в режиме редактирования"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Вес (кг):"/>
+                            <TextBox Name="TxtWeight" Margin="0,0,0,10"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Срок службы (лет):"/>
+                            <TextBox Name="TxtYears" Margin="0,0,0,10"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Дата постановки на баланс:"/>
+                    <DatePicker Name="DpDate" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+
+                    <TextBlock Text="Подразделение:"/>
+                    <ComboBox Name="CmbOffice" Margin="0,0,0,10" SelectionChanged="CmbOffice_SelectionChanged"/>
+
+                    <TextBlock Text="Аудитория:"/>
+                    <ComboBox Name="CmbRoom" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Описание:"/>
+                    <TextBox Name="TxtDescription" Height="89" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="510,20,0,20" Width="270">
+            <Button Name="BtnDelete" Content="Удалить" Background="{StaticResource ErrorBrush}" Foreground="White" 
+                    Click="BtnDelete_Click" Margin="0,0,10,0" Width="100" Height="34"/>
+            <Button Name="BtnAction" Content="Сохранить" Click="BtnSave_Click" Width="150" Height="34"/>
+        </StackPanel>
+    </Grid>
+</Window>

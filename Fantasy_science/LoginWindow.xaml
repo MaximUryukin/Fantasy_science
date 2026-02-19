@@ -1,0 +1,20 @@
+﻿<Window x:Class="Fantasy_science.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Height="330" Width="400"
+        Icon="/Resources/icon.ico"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Background="{StaticResource MainBrush}">
+        <StackPanel VerticalAlignment="Center" Margin="10">
+
+            <Image Source="/Resources/logo.png" Height="70" Margin="0,0,0,10"/>
+            <TextBlock Text="Логин:"/>
+            <TextBox Name="TxtLogin" Height="30" Margin="0,0,0,5"/>
+            <TextBlock Text="Пароль:"/>
+            <PasswordBox Name="TxtPassword" Height="30" Margin="0,0,0,30"/>
+
+            <Button Content="Войти" Click="BtnLogin_Click"/>
+            <Button Content="Войти как гость" Background="{StaticResource SecondaryBrush}" Click="BtnGuest_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
